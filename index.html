@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Tic-Tac-Toe</h1>
+
+    <!-- Status message: whose turn / result -->
+    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+
+    <!-- Game board: 9 cells, each a button for accessibility -->
+    <div
+      id="board"
+      class="board"
+      role="grid"
+      aria-label="Tic-Tac-Toe board"
+    >
+      <button class="cell" data-index="0" aria-label="Row 1, Column 1" tabindex="0"></button>
+      <button class="cell" data-index="1" aria-label="Row 1, Column 2" tabindex="0"></button>
+      <button class="cell" data-index="2" aria-label="Row 1, Column 3" tabindex="0"></button>
+      <button class="cell" data-index="3" aria-label="Row 2, Column 1" tabindex="0"></button>
+      <button class="cell" data-index="4" aria-label="Row 2, Column 2" tabindex="0"></button>
+      <button class="cell" data-index="5" aria-label="Row 2, Column 3" tabindex="0"></button>
+      <button class="cell" data-index="6" aria-label="Row 3, Column 1" tabindex="0"></button>
+      <button class="cell" data-index="7" aria-label="Row 3, Column 2" tabindex="0"></button>
+      <button class="cell" data-index="8" aria-label="Row 3, Column 3" tabindex="0"></button>
+    </div>
+
+    <button id="restart" class="restart-btn">Restart</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

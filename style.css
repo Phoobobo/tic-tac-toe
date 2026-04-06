@@ -1,0 +1,131 @@
+/* ===== Reset & base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Layout ===== */
+.container {
+  text-align: center;
+  padding: 2rem 1rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+  color: #2d3748;
+}
+
+/* ===== Status message ===== */
+.status {
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  min-height: 1.75rem;
+  color: #4a5568;
+}
+
+/* ===== Board ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 auto 1.5rem;
+  width: min(90vw, 360px);
+}
+
+/* ===== Cell ===== */
+.cell {
+  aspect-ratio: 1;
+  background: #fff;
+  border: 2px solid #cbd5e0;
+  border-radius: 10px;
+  font-size: clamp(2rem, 12vw, 4rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+  /* Color is set via JS data attributes */
+  color: inherit;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:hover:not(:disabled) {
+  background: #ebf4ff;
+  border-color: #90cdf4;
+}
+
+.cell:focus-visible {
+  outline: 3px solid #3182ce;
+  outline-offset: 2px;
+}
+
+/* Disable pointer interaction once marked */
+.cell:disabled {
+  cursor: default;
+}
+
+/* Marks */
+.cell[data-mark="X"] {
+  color: #e53e3e; /* red for X */
+}
+
+.cell[data-mark="O"] {
+  color: #3182ce; /* blue for O */
+}
+
+/* Winning cells highlighted */
+.cell.win {
+  background: #fefcbf;
+  border-color: #f6e05e;
+  animation: pulse 0.4s ease;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ===== Restart button ===== */
+.restart-btn {
+  padding: 0.65rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: #3182ce;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.03em;
+}
+
+.restart-btn:hover {
+  background: #2b6cb0;
+}
+
+.restart-btn:active {
+  transform: scale(0.97);
+}
+
+.restart-btn:focus-visible {
+  outline: 3px solid #63b3ed;
+  outline-offset: 2px;
+}
